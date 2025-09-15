@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Accounting Messenger{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+        
+        <!-- Dashboard Content -->
+        <div class="container-fluid dashboard-container">
+            <!-- Welcome Banner -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Welcome, <span id="welcome-name">User</span>!</h4>
+                    <p class="mb-0">Here's what's happening with your account today.</p>
+                </div>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="row mb-4">
+                <!-- Total Customers Card -->
+                <div class="col-lg-3 col-md-6 mb-4" id="customers-card" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-users text-primary"></i>
+                        </div>
+                        <div class="stat-card-number" id="total-customers">0</div>
+                        <div class="stat-card-label">Total Customers</div>
+                    </div>
+                </div>
+                
+                <!-- Unread Messages Card -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-envelope text-warning"></i>
+                        </div>
+                        <div class="stat-card-number" id="unread-messages">0</div>
+                        <div class="stat-card-label">Unread Messages</div>
+                    </div>
+                </div>
+                
+                <!-- Pending Invoices Card -->
+                <div class="col-lg-3 col-md-6 mb-4" id="invoices-card" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-file-invoice-dollar text-danger"></i>
+                        </div>
+                        <div class="stat-card-number" id="pending-invoices">0</div>
+                        <div class="stat-card-label">Pending Invoices</div>
+                    </div>
+                </div>
+                
+                <!-- Active Chats Card -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-comments text-success"></i>
+                        </div>
+                        <div class="stat-card-number" id="active-chats">0</div>
+                        <div class="stat-card-label">Active Chats</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Recent Messages -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 fw-bold">Recent Messages</h6>
+                            <a href="/chats" class="btn btn-sm btn-primary">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="recent-messages-list">
+                                <div class="d-flex justify-content-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 fw-bold">Recent Activity</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="recent-activity-list">
+                                <div class="d-flex justify-content-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast container for notifications -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <!-- Toasts will be appended here -->
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', path='/js/script.js') }}"></script>
+    <script src="{{ url_for('static', path='/js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Telegram Bot Configuration
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+
+# Webhook Configuration  
+WEBHOOK_URL=https://yourdomain.com
+WEBHOOK_SECRET=your_webhook_secret_here
+PORT=8000
+
+# API Configuration
+API_BASE_URL=https://your-web-app-domain.com/api/telegram
+API_KEY=your_api_key_here
+
+# Logging
+LOG_LEVEL=INFO 

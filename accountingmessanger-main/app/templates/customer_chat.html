@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ customer.name }} - Accounting App{% endblock %}
+
+{% block page_title %}Chat with {{ customer.name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/customer-chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="chat-page-container">
+    <div class="chat-container">
+        <div class="chat-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="fas fa-user text-primary fs-5"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="mb-1">{{ customer.name }}</h4>
+                    <p class="text-muted mb-0 small">{{ customer.company_name or 'Individual Customer' }}</p>
+                </div>
+            </div>
+            <div>
+                <span id="telegram-status" class="status-badge status-connected" style="display: none;">
+                    <i class="fas fa-check me-1"></i>Connected
+                </span>
+                <span id="telegram-disconnected" class="status-badge status-disconnected">
+                    <i class="fas fa-times me-1"></i>Disconnected
+                </span>
+            </div>
+        </div>
+
+        <div class="chat-body">
+            <div id="telegram-setup" class="setup-alert mx-3 mt-3" style="display: none;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle text-warning me-3 mt-1" style="font-size: 20px;"></i>
+                    <div class="flex-grow-1">
+                        <h5 class="fw-600 mb-2">Telegram Connection Required</h5>
+                        <p class="mb-3">This customer needs to connect their Telegram account. Please share the connection token below:</p>
+                        <div class="token-input-group">
+                            <div class="d-flex">
+                                <input type="text" id="telegram-token" class="token-input flex-grow-1" value="{{ customer.telegram_bot_token }}" readonly>
+                                <button class="btn btn-warning px-4" type="button" id="copy-token-btn">
+                                    <i class="fas fa-copy me-2"></i>Copy Token
+                                </button>
+                            </div>
+                        </div>
+                        <small class="text-muted mt-2 d-block">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Customer should send this token to the Accounting Bot on Telegram
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-container" style="display: none;">
+                <div id="messages-container" class="messages-container">
+                    <div id="loading-messages" class="loading-state">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="fw-500">Loading conversation...</p>
+                    </div>
+                    <div id="messages-list">
+                        <!-- Messages will be populated here -->
+                    </div>
+                    <div id="no-messages" class="empty-state" style="display: none;">
+                        <i class="fas fa-comments fa-3x"></i>
+                        <p>No messages yet</p>
+                        <small class="text-muted">Start the conversation by sending a message below</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fixed input area at bottom -->
+        <div class="message-input-area">
+            <div id="file-preview" class="file-preview" style="display: none;"></div>
+            <form id="send-message-form">
+                <div class="message-input-group">
+                    <div class="d-flex align-items-center">
+                        <button type="button" class="btn btn-outline-secondary btn-icon me-2" id="attach-file-btn">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="text" id="message-input" class="message-input flex-grow-1" placeholder="Type your message..." required>
+                        <button class="btn btn-primary ms-2" type="submit" id="send-message-btn">
+                            <i class="fas fa-paper-plane me-2"></i>Send
+                        </button>
+                    </div>
+                </div>
+                <input type="file" id="file-input" style="display: none;" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx">
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Customer data for JavaScript -->
+<div id="customer-data" 
+    data-customer-id="{{ customer.id }}"
+    data-customer-name="{{ customer.name }}"
+    data-telegram-linked="{{ customer.telegram_linked|lower }}"
+    data-telegram-chat-id="{{ customer.telegram_chat_id }}"
+    style="display: none;">
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', path='/js/customer_chat.js') }}"></script>
+{% endblock %} 

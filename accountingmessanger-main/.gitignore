@@ -1,0 +1,13 @@
+# Ignore Python cache files
+__pycache__/
+*/__pycache__/
+**/__pycache__/
+*.py[cod]
+venv/*
+uploads/*
+temp/*
+
+# Environment files
+.env
+.env.local
+.env.production

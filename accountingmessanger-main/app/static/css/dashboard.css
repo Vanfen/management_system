@@ -1,0 +1,180 @@
+/* ===== DASHBOARD STYLES ===== */
+/* Dashboard-specific styles - scoped to avoid conflicts */
+
+.dashboard-container .stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.dashboard-container .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.dashboard-container .stat-card.urgent {
+    border-left: 4px solid #dc3545;
+}
+
+.dashboard-container .stat-card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.dashboard-container .stat-card-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #495057;
+}
+
+.dashboard-container .stat-card-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Dashboard message items - scoped to dashboard only */
+.dashboard-container .message-item {
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.dashboard-container .message-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dashboard-container .message-item.unread {
+    background-color: #f0f7ff;
+    border-left: 3px solid #0d6efd;
+}
+
+.dashboard-container .activity-item {
+    transition: background-color 0.2s ease;
+}
+
+.dashboard-container .activity-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dashboard-container .card {
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.dashboard-container .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Dashboard cards */
+.stat-card {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 1.5rem;
+    height: 100%;
+    background-color: white;
+}
+
+.stat-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.stat-card-number {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.dashboard-card {
+    border-left: 0.25rem solid var(--primary-color);
+    transition: transform 0.15s ease-in-out;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card.border-left-primary {
+    border-left-color: var(--primary-color);
+}
+
+.dashboard-card.border-left-success {
+    border-left-color: var(--success-color);
+}
+
+.dashboard-card.border-left-info {
+    border-left-color: var(--info-color);
+}
+
+.dashboard-card.border-left-warning {
+    border-left-color: var(--warning-color);
+}
+
+/* Dashboard responsive styles */
+@media (max-width: 768px) {
+    .dashboard-container .stat-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-container .stat-card-number {
+        font-size: 1.75rem;
+    }
+    
+    .dashboard-container .stat-card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .dashboard-container .stat-card-label {
+        font-size: 0.8rem;
+    }
+    
+    .dashboard-container .card {
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-container .card-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .dashboard-container .card-body {
+        padding: 1rem;
+    }
+    
+    .dashboard-container .message-item,
+    .dashboard-container .activity-item {
+        padding: 0.75rem !important;
+    }
+    
+    .dashboard-container .message-item .avatar,
+    .dashboard-container .activity-item .activity-icon {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 12px !important;
+    }
+    
+    .dashboard-container .message-item h6,
+    .dashboard-container .activity-item h6 {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .dashboard-container .message-item p,
+    .dashboard-container .activity-item p {
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .dashboard-container .message-item small,
+    .dashboard-container .activity-item small {
+        font-size: 0.75rem;
+    }
+} 

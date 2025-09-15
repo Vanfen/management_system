@@ -1,0 +1,668 @@
+/* ===== CUSTOMER CHAT STYLES ===== */
+/* Professional Customer Chat Interface Styles */
+
+/* Chat page container - full viewport height */
+.chat-page-container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Customer chat page specific content wrapper */
+.content-wrapper {
+    padding: 0; /* Remove padding for full height */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Customer chat container adjustments */
+.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Professional Button System for Customer Chat */
+.btn {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.15s ease-in-out;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    box-shadow: var(--shadow-sm);
+    height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #1e40af 100%);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--gray-200);
+    color: var(--gray-600);
+    background: white;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+}
+
+.btn-outline-secondary:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-50);
+    color: var(--gray-700);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, #047857 100%);
+    height: 44px;
+    padding: 0 20px;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    height: 44px;
+    padding: 0 20px;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    height: 44px;
+    padding: 0 20px;
+}
+
+/* Professional Chat Interface */
+.chat-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Use full available height */
+    flex: 1;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, white 0%, var(--gray-50) 100%);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 20px 24px;
+    flex-shrink: 0;
+}
+
+.chat-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0; /* Important for flex child to shrink */
+}
+
+#chat-container {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0; /* Important for flex child to shrink */
+}
+
+.chat-header h4 {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.status-connected {
+    background: linear-gradient(135deg, #10b981 0%, var(--success-color) 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.status-disconnected {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+/* Messages Container */
+.messages-container {
+    background: linear-gradient(180deg, var(--gray-50) 0%, #fefefe 100%);
+    overflow-y: auto;
+    padding: 20px;
+    scroll-behavior: smooth;
+    flex: 1;
+    min-height: 0; /* Important for flex child to shrink */
+}
+
+.messages-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+    background: var(--gray-100);
+    border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+}
+
+/* Message Bubbles */
+.message-bubble {
+    max-width: 100%;
+    margin-bottom: 16px;
+    animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-customer {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.message-accountant {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.message-content {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 18px 18px 18px 4px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    /* Add word wrapping for long messages */
+    overflow-wrap: break-word;
+    word-wrap: break-word; /* Fallback for older browsers */
+}
+
+.message-accountant .message-content {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: white;
+    border: none;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+
+.message-timestamp {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+.message-accountant .message-timestamp {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Message Input Area - Fixed at bottom */
+.message-input-area {
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 20px 24px;
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.message-input-group {
+    background: var(--gray-50);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    transition: all 0.2s ease;
+}
+
+.message-input-group:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.message-input {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    padding: 8px 12px;
+    height: 44px;
+    line-height: 1.5;
+}
+
+.message-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.message-input::placeholder {
+    color: var(--gray-400);
+    font-weight: 400;
+}
+
+/* File Preview */
+.file-preview {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-sm);
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.file-preview-item {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.file-preview-item:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.file-preview-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Attachment Styling */
+.message-attachments {
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 12px;
+}
+
+.attachment-link {
+    display: inline-flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: var(--border-radius-sm);
+    margin-right: 8px;
+    margin-bottom: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+}
+
+.attachment-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Setup Alert - adjust for new layout */
+.setup-alert {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #f59e0b;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin: 20px;
+    margin-bottom: 0;
+}
+
+.setup-alert h5 {
+    color: #92400e;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.setup-alert p {
+    color: #78350f;
+    margin-bottom: 12px;
+}
+
+.token-input-group {
+    background: white;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #d97706;
+    overflow: hidden;
+}
+
+.token-input {
+    border: none;
+    background: white;
+    padding: 12px 16px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    color: var(--gray-800);
+}
+
+.token-input:focus {
+    outline: none;
+}
+
+/* Loading States */
+.loading-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray-500);
+}
+
+.spinner-border {
+    width: 32px;
+    height: 32px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-500);
+}
+
+.empty-state i {
+    color: var(--gray-300);
+    margin-bottom: 16px;
+}
+
+.empty-state p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Professional Card Styling for Customer Chat */
+.card {
+    border: none;
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--border-radius);
+}
+
+.card-header {
+    background: linear-gradient(135deg, white 0%, var(--gray-50) 100%);
+    border-bottom: 1px solid var(--gray-200);
+    font-weight: 600;
+}
+
+/* Navigation Enhancements for Customer Chat */
+.navbar {
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+/* Responsive Design for Customer Chat */
+@media (max-width: 768px) {
+    /* Mobile-specific layout adjustments */
+    .chat-page-container {
+        height: calc(100vh - 80px); /* Subtract navbar height */
+        width: 100%;
+        position: relative; /* Change from fixed to relative */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1; /* Lower z-index so navbar stays on top */
+    }
+    
+    /* Ensure navbar container-fluid uses row direction on mobile */
+    .navbar .container-fluid {
+        flex-direction: row !important;
+    }
+    
+    .chat-container {
+        height: 100%; /* Use full height of container */
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+    
+    .btn {
+        height: 40px;
+        font-size: 13px;
+        min-width: auto;
+    }
+    
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .message-bubble {
+        max-width: 95%;
+        padding: 0.75rem;
+    }
+    
+    .messages-container {
+        padding: 12px;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* Add bottom padding to account for fixed input area */
+        padding-bottom: 80px;
+    }
+    
+    .message-input-area {
+        padding: 12px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid var(--gray-200);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+        /* Ensure consistent height */
+        min-height: 70px;
+    }
+    
+    .message-input-group {
+        gap: 8px;
+    }
+    
+    .message-input {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Adjust chat header for mobile */
+    .chat-header {
+        padding: 12px 16px;
+        flex-shrink: 0;
+    }
+    
+    .chat-header h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* Adjust setup alert margins for mobile */
+    .setup-alert {
+        margin: 12px;
+        margin-bottom: 0;
+        padding: 12px;
+    }
+    
+    .setup-alert h5 {
+        font-size: 1rem;
+    }
+    
+    .setup-alert p {
+        font-size: 0.875rem;
+    }
+    
+    /* Mobile message adjustments */
+    .message-content {
+        font-size: 0.9rem;
+    }
+    
+    .message-timestamp {
+        font-size: 0.75rem;
+    }
+    
+    /* Mobile file preview adjustments */
+    .file-preview {
+        gap: 8px;
+    }
+    
+    .file-preview-item {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+    
+    /* Mobile invoice info adjustments */
+    .invoice-info {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .invoice-status-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    /* Mobile container adjustments */
+    .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    .content-wrapper {
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    /* Ensure chat body takes remaining space */
+    .chat-body {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        /* Add bottom padding to prevent content from going behind fixed input */
+        padding-bottom: 70px;
+    }
+    
+    /* Ensure messages container scrolls properly */
+    #chat-container {
+        flex: 1;
+        overflow: hidden;
+        display: flex !important;
+        flex-direction: column;
+    }
+}
+
+/* Invoice Status in Messages */
+.invoice-status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.invoice-status-badge.paid {
+    background-color: rgba(34, 197, 94);
+    color: #ffff;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.invoice-status-badge.sent,
+.invoice-status-badge.pending {
+    background-color: rgba(251, 191, 36);
+    color: #ffff;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.invoice-status-badge.cancelled {
+    background-color: rgba(239, 68, 68);
+    color: #ffff;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.invoice-status-badge.draft {
+    background-color: rgba(107, 114, 128, 0.1);
+    color: #6b7280;
+    border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+.invoice-info {
+    background: rgba(37, 99, 235, 0.05);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.message-accountant .invoice-info {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.invoice-info-item {
+    margin-bottom: 0.25rem;
+}
+
+.invoice-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.invoice-info-label {
+    font-weight: 600;
+    color: var(--gray-600);
+}
+
+.message-accountant .invoice-info-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.invoice-info-value {
+    color: var(--gray-800);
+}
+
+.message-accountant .invoice-info-value {
+    color: white;
+} 

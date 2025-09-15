@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Company Settings - Accounting Messenger{% endblock %}
+
+{% block page_title %}Company Settings{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/company.css') }}">
+{% endblock %}
+
+{% block content %}
+        
+        <!-- Company Settings Content -->
+        <div class="container-fluid company-settings-container">
+            <!-- Header -->
+            <div class="d-flex justify-content-between flex-wrap mb-4 align-items-center">
+                <div>
+                    <h2 class="fw-bold">Company Settings</h2>
+                    <p class="text-muted">Manage your company information and preferences</p>
+                </div>
+            </div>
+
+            <!-- Company Form -->
+            <div class="card company-settings-form">
+                <div class="card-body">
+                    <form id="companyForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label required">Company Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tax ID</label>
+                                    <input type="text" class="form-control" id="tax_id" name="tax_id">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Registration Number</label>
+                                    <input type="text" class="form-control" id="registration_number" name="registration_number">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Bank Name</label>
+                                    <input type="text" class="form-control" id="bank_name" name="bank_name">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Bank Account</label>
+                                    <input type="text" class="form-control" id="bank_account" name="bank_account">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">SWIFT/BIC</label>
+                                    <input type="text" class="form-control" id="swift" name="swift">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Company Logo</label>
+                                    <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+                                    <div id="logo-preview" style="display: none;">
+                                        <img id="logo-image" class="company-logo-preview" src="" alt="Company Logo Preview">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% block extra_js %}
+<script src="{{ url_for('static', path='/js/company.js') }}"></script>
+{% endblock %}
+
+{% endblock %} 

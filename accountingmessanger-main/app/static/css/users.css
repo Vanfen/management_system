@@ -1,0 +1,405 @@
+/* ===== USER MANAGEMENT STYLES ===== */
+/* User cards and management */
+
+.user-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.user-role {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.role-admin {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.role-accountant {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: #0d6efd;
+}
+
+.role-customer {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary-color-light);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* User grid layout */
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.user-grid-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    border: 1px solid var(--gray-200);
+    transition: all 0.2s ease;
+}
+
+.user-grid-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow-lg);
+}
+
+.user-grid-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.user-grid-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.user-grid-info h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.user-grid-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--gray-500);
+}
+
+.user-grid-details {
+    margin-bottom: 1rem;
+}
+
+.user-grid-detail {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.user-grid-detail i {
+    width: 16px;
+    margin-right: 0.5rem;
+    color: var(--gray-400);
+}
+
+.user-grid-role {
+    margin-bottom: 1rem;
+}
+
+.user-grid-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.user-grid-actions .btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* User status indicators */
+.user-status {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.user-status.active {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.user-status.inactive {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.user-status.pending {
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #d97706;
+}
+
+/* User filters */
+.user-filters {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.user-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.user-filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.user-filter-label {
+    font-weight: 500;
+    color: var(--text-color);
+    min-width: 80px;
+}
+
+/* User profile page */
+.user-profile-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.user-profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 600;
+    margin: 0 auto 1rem;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.user-profile-name {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.user-profile-role {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.user-profile-section {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.user-profile-section h5 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--gray-200);
+    padding-bottom: 0.5rem;
+}
+
+.user-detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.user-detail-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.user-detail-label {
+    font-weight: 500;
+    color: var(--gray-600);
+}
+
+.user-detail-value {
+    color: var(--text-color);
+}
+
+/* Permission management */
+.permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.permission-card {
+    background: var(--gray-50);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    border: 1px solid var(--gray-200);
+}
+
+.permission-card h6 {
+    margin-bottom: 0.75rem;
+    color: var(--text-color);
+}
+
+.permission-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.permission-item:last-child {
+    margin-bottom: 0;
+}
+
+.permission-label {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+}
+
+/* Responsive design for users */
+@media (max-width: 768px) {
+    .users-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .user-grid-card {
+        padding: 1rem;
+    }
+    
+    .user-grid-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-grid-avatar {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+    
+    .user-grid-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .user-grid-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .user-filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .user-filter-label {
+        min-width: auto;
+    }
+    
+    .user-profile-header {
+        padding: 1rem;
+    }
+    
+    .user-profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .user-profile-name {
+        font-size: 1.5rem;
+    }
+    
+    .user-detail-row {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .permissions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Mobile header adjustments */
+    .d-flex.justify-content-between.flex-wrap.mb-4.align-items-center {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+    
+    .d-flex.justify-content-between.flex-wrap.mb-4.align-items-center > div:last-child {
+        width: 100%;
+    }
+    
+    .d-flex.justify-content-between.flex-wrap.mb-4.align-items-center .btn {
+        width: 100%;
+    }
+    
+    /* Mobile search and filters */
+    .row.mb-4 .col-md-6:first-child {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-group {
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        flex: 1;
+    }
+    
+    /* Mobile modal adjustments */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-body .row .col-md-6 {
+        margin-bottom: 1rem;
+    }
+    
+    /* Mobile form adjustments */
+    .form-control, .form-select {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+} 
